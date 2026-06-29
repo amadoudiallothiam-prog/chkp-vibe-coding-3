@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte de Prix Réutilisable</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.pricing-card{
+width:320px;
+background:white;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+padding:25px;
+text-align:center;
+transition:.3s;
+}
+
+.pricing-card:hover{
+transform:translateY(-8px);
+}
+
+.title{
+font-size:28px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.price{
+font-size:30px;
+color:#16a34a;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.features{
+list-style:none;
+margin-bottom:20px;
+}
+
+.features li{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+.btn{
+width:100%;
+padding:14px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+function Card(title, price, features){
+
+const list = features.map(feature => `<li>${feature}</li>`).join("");
+
+return `
+<div class="pricing-card">
+
+<h2 class="title">${title}</h2>
+
+<p class="price">${price}</p>
+
+<ul class="features">
+${list}
+</ul>
+
+<button class="btn">Démarrer l'essai</button>
+
+</div>
+`;
+
+}
+
+document.getElementById("app").innerHTML = Card(
+
+"Forfait de base",
+
+"9,99 $/mois",
+
+[
+"1 Go de stockage",
+"Assistance de base",
+"Toutes les fonctionnalités principales"
+]
+
+);
+
+</script>
+
+</body>
+</html>
+
+<!--
+
+PROMPT IA UTILISÉ :
+
+Corrige les bugs HTML, CSS et JavaScript de cette carte de prix.
+Répare les problèmes de mise en page.
+Corrige les balises HTML incorrectes.
+Améliore le design avec une carte moderne.
+Ajoute un effet de survol.
+Refactorise le code en un composant JavaScript réutilisable nommé Card(title, price, features).
+Le composant doit pouvoir générer différentes cartes simplement en changeant les paramètres.
+Conserve le code clair, propre et bien organisé.
+
+-->
+
